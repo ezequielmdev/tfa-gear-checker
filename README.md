@@ -1,16 +1,26 @@
 # TFA Gear Checker
 
-A RuneLite plugin for **The Fractured Archive (Raids 4)** modeled after *Raid Party Gear Checker*.
+A **RuneLite** plugin by **CK8** that lets you inspect the equipped gear and recent chat messages of players applying to your party in **The Fractured Archive (Raids 4)**.
 
-## Features
-- **Automatic TFA Party Board Detection**: Reads applicants (and optionally accepted party members) from The Fractured Archive Party Details board (`InterfaceID.TFA_PARTYDETAILS`) and displays each player as a clean tab in the RuneLite side panel.
-- **Auto-Show & Auto-Open on Apply**: Stays hidden when no one is applying, and automatically appears and opens the side panel as soon as a player applies to your party.
-- **Live Equipped Gear Inspection**: Shows each player's visible equipped gear (Head, Cape, Amulet, Weapon, Body, Offhand, Legs, Gloves, Boots) with item icons and names, updating live as they swap gear in the lobby.
-- **Ascending Chat Message History**: Displays each player's recent public chat messages (`[0]`..`[4]`) below their gear list.
-- **Right-Click `Check Gear`**: Right-click any player in the TFA lobby to inspect their gear in a tab manually.
+## How It Works
 
-## Development
-```powershell
-.\gradlew.bat test build
-.\gradlew.bat runCk8
-```
+While forming a party in The Fractured Archive lobby, the plugin stays hidden until someone applies to your group, then automatically opens a compact side panel with one tab per applicant:
+
+- **Automatic Applicant Tabs:** Detects players applying on the Fractured Archive party board and opens the side panel automatically when new applicants appear.
+- **Live Gear Inspection:** Displays each player's visible equipped gear (Head, Cape, Amulet, Weapon, Body, Offhand, Legs, Gloves, and Boots) with item icons and names, updating live as they swap gear in the lobby.
+- **Automatic `[Freeze]` Tag:** Automatically adds `[Freeze]` next to a player's name when they call out in public chat that they will be freezing (e.g., *"ill freeze"*, *"im freeze"*, *"can freeze"*, *"frz"*).
+- **Recent Chat Messages:** Shows each player's last public chat messages below their gear list in ascending order (`[0]` to `[4]`) so you can easily see what role or gear they mentioned.
+- **Manual Check:** Right-click any player in the lobby and choose **Check Gear** to inspect them in a tab at any time.
+
+## Configuration
+
+- **Check Applicants / Check Party Members:** Choose whether to show tabs for party applicants, accepted party members, or both.
+- **Auto-Open Side Panel:** Automatically opens the side panel whenever a player applies to your party.
+- **Hide Panel on Board Close:** Hides the side panel automatically when you close the party board.
+- **Right-Click Check Gear:** Adds a **Check Gear** option to players' right-click menu (optionally restricted to the TFA lobby).
+- **Show Empty Slots & Chat Message Slots:** Customize whether empty equipment slots are shown and how many recent chat messages to display.
+- **Highlight Key TFA Items:** Optionally highlights important raid weapons and gear in gold.
+
+## License
+
+BSD 2-Clause License — see [LICENSE](LICENSE).
