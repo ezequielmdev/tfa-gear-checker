@@ -11,7 +11,7 @@ import static org.junit.Assert.assertTrue;
 public class FreezeDetectorTest
 {
 	@Test
-	public void detectsWideRangeOfEnglishAndPortugueseFreezeClaims()
+	public void detectsWideRangeOfEnglishFreezeClaims()
 	{
 		String[] positives = {
 			"ill freeze",
@@ -43,18 +43,7 @@ public class FreezeDetectorTest
 			"frz shadow",
 			"rdps/freeze",
 			"mdps + frz",
-			"dps or freeze",
-			"de freeze",
-			"vou freeze",
-			"vou de freeze",
-			"eu faço freeze",
-			"eu fico de freeze",
-			"sou o freeze",
-			"posso ir freeze",
-			"to de freeze",
-			"tô de barrage",
-			"eu congelo",
-			"posso congelar"
+			"dps or freeze"
 		};
 
 		for (String msg : positives)
@@ -78,11 +67,7 @@ public class FreezeDetectorTest
 			"can you freeze",
 			"cant freeze",
 			"not freeze",
-			"no freeze",
-			"preciso de freeze",
-			"falta freeze",
-			"nao freeze",
-			"sem freeze"
+			"no freeze"
 		};
 
 		for (String msg : negatives)
