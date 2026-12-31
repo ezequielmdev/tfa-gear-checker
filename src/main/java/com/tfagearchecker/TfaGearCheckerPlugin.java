@@ -5,6 +5,7 @@ import com.tfagearchecker.model.EquippedItem;
 import com.tfagearchecker.model.PlayerSource;
 import com.tfagearchecker.model.TrackedPlayer;
 import com.tfagearchecker.service.ChatHistoryTracker;
+import com.tfagearchecker.service.FreezeDetector;
 import com.tfagearchecker.service.TfaBoardParser;
 import com.tfagearchecker.ui.TfaGearCheckerPanel;
 import java.awt.Color;
@@ -449,11 +450,13 @@ public class TfaGearCheckerPlugin extends Plugin
 		}
 
 		List<String> recentMessages = chatHistoryTracker.getRecentMessages(displayName, msgLimit, ttlMs, nowMs);
+		boolean freezeRole = FreezeDetector.isFreezeRole(recentMessages);
 
 		return TrackedPlayer.builder()
 			.displayName(displayName)
 			.normalizedName(normalizedName)
 			.source(source)
+			.freezeRole(freezeRole)
 			.equippedItems(gear)
 			.seenInWorld(seenInWorld)
 			.currentlyNearby(currentlyNearby)

@@ -214,7 +214,7 @@ public class TfaGearCheckerPanel extends PluginPanel
 
 	private JLabel createTabLabel(TrackedPlayer player, boolean selected)
 	{
-		JLabel tab = new JLabel(player.getDisplayName());
+		JLabel tab = new JLabel(player.getTabLabel());
 		tab.setFont(FontManager.getRunescapeFont());
 		tab.setForeground(selected ? TAB_TEXT_SELECTED : TAB_TEXT_UNSELECTED);
 		tab.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));

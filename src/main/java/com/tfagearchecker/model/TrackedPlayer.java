@@ -14,10 +14,16 @@ public class TrackedPlayer
 	String displayName;
 	String normalizedName;
 	PlayerSource source;
+	boolean freezeRole;
 	@Builder.Default
 	List<EquippedItem> equippedItems = Collections.emptyList();
 	boolean seenInWorld;
 	boolean currentlyNearby;
 	@Builder.Default
 	List<String> recentMessages = Collections.emptyList();
+
+	public String getTabLabel()
+	{
+		return freezeRole ? (displayName + " [Freeze]") : displayName;
+	}
 }
